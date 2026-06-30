@@ -14,7 +14,17 @@ public class CreditCardPayment extends PaymentMethod {
 
     @Override
     public PaymentResult processPayment(double amount) {
-        // TODO: add basic validations
+        if (cardNumber == null || cardNumber.isBlank()) {
+            return new PaymentResult(false, "Card number is required.");
+        }
+
+        if (cardHolderName == null || cardHolderName.isBlank()) {
+            return new PaymentResult(false, "Card holder name is required.");
+        }
+
+        if (cardNumber.length() < 4) {
+            return new PaymentResult(false, "Invalid card number.");
+        }
         return new PaymentResult(true, "Paid " + amount + " using credit card ending with " + cardNumber.substring(cardNumber.length() - 4));
     }
 }
